@@ -1,0 +1,13 @@
+venv/
+env/
+__pycache__/
+*.pyc
+.pytest_cache/
+.git/
+.gitignore
+.env
+docs/*.pdf
+assets/
+tests/
+*.md
+.streamlit/

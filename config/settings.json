@@ -1,0 +1,19 @@
+{
+  "openai": {
+    "chat_model": "gpt-4o-mini",
+    "embed_model": "text-embedding-3-small"
+  },
+  "ollama": {
+    "chat_model": "llama3.1",
+    "embed_model": "nomic-embed-text",
+    "base_url": "http://localhost:11434"
+  },
+  "chunking": {
+    "chunk_size": 1000,
+    "chunk_overlap": 150
+  },
+  "retrieval": {
+    "top_k": 4
+  },
+  "default_backend": "openai"
+}

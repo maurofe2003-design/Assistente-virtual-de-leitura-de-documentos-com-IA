@@ -1,0 +1,40 @@
+# Docker Compose do Assistente RAG de PDFs.
+#
+# Uso básico (só a interface web, usando OpenAI):
+#   docker compose up app
+#
+# Uso completo (interface web + Ollama local, 100% grátis):
+#   docker compose --profile ollama up
+#   # depois, baixe os modelos dentro do container do Ollama:
+#   docker compose exec ollama ollama pull llama3.1
+#   docker compose exec ollama ollama pull nomic-embed-text
+
+services:
+  app:
+    build: .
+    container_name: rag-pdf-assistant
+    ports:
+      - "8501:8501"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      # Quando usado junto do serviço "ollama" abaixo, aponte para o nome
+      # do serviço em vez de localhost (rede interna do Docker Compose).
+      - OLLAMA_BASE_URL=http://ollama:11434
+    volumes:
+      - ./docs:/app/docs
+      - ./config:/app/config
+    restart: unless-stopped
+
+  # Serviço opcional — só sobe com: docker compose --profile ollama up
+  ollama:
+    image: ollama/ollama:latest
+    container_name: rag-ollama
+    profiles: ["ollama"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  ollama-data:

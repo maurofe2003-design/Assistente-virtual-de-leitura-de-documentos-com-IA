@@ -1,0 +1,4 @@
+Coloque aqui os arquivos PDF que você quer que o assistente leia.
+
+Exemplo de uso via CLI:
+    python cli.py --pdfs docs/seu_arquivo.pdf --backend openai
